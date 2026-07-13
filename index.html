@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر البراند المميز</title>
+    <style>
+        /* إعدادات الخطوط والألوان العامة */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+        }
+
+        /* الهيدر / الشعار */
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            color: #1a1a1a;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* قسم العرض الرئيسي (Hero) */
+        .hero {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: #b89244; /* لون ذهبي راقي للبراند */
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        /* استمارة سلة البيانات / الطلب */
+        .form-container {
+            background-color: #ffffff;
+            max-width: 500px;
+            margin: 0 auto 60px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .form-container h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #b89244;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+            background-color: #fcfcfc;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #b89244;
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(184, 146, 68, 0.1);
+        }
+
+        /* زر الإرسال */
+        .btn-submit {
+            background-color: #1a1a1a;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: #b89244;
+        }
+
+        /* رسالة النجاح */
+        .success-msg {
+            display: none;
+            background-color: #e6f4ea;
+            color: #137333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header>
+        <h1>L U X U R Y _ B R A N D</h1>
+    </header>
+
+    <!-- مقدمة البراند -->
+    <section class="hero">
+        <h2>اطلب منتجك المفضل الآن</h2>
+        <p>سجل بياناتك في السلة بالأسفل، وسيتواصل معك فريق خدمة العملاء لتأكيد الطلب وشحن المنتج مباشرة.</p>
+    </section>
+
+    <!-- استمارة سلة البيانات -->
+    <div class="form-container">
+        <h3>سلة البيانات والطلب</h3>
+        
+        <form id="brandForm">
+            <div class="form-group">
+                <label for="name">الاسم الكامل:</label>
+                <input type="text" id="name" name="الاسم" placeholder="اكتب اسمك الثلاثي" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">رقم الهاتف (واتساب):</label>
+                <input type="tel" id="phone" name="الهاتف" placeholder="05xxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+                <label for="product">المنتج المطلوب:</label>
+                <select id="product" name="المنتج" required>
+                    <option value="" disabled selected>اختر المنتج...</option>
+                    <option value="عطر البراند الفاخر">عطر البراند الفاخر</option>
+                    <option value="ساعة كلاسيك أنيقة">ساعة كلاسيك أنيقة</option>
+                    <option value="محفظة جلد طبيعي">محفظة جلد طبيعي</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="address">العنوان بالتفصيل:</label>
+                <textarea id="address" name="العنوان" rows="3" placeholder="المدينة، الحي، الشارع" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">تأكيد وإرسال الطلب</button>
+        </form>
+
+        <div class="success-msg" id="successMessage">
+            ✓ تم إرسال بياناتك بنجاح! سنتواصل معك قريباً.
+        </div>
+    </div>
+
+    <!-- كود الربط بالإكسيل السحابي -->
+    <script>
+        const form = document.getElementById('brandForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+
+        // ضع رابط الـ Webhook الخاص بك هنا (اقرأ الخطوات بالأسفل للحصول عليه)
+        const scriptURL = 'ضع_رابط_الـ_API_أو_الـ_SCRIPT_هنا';
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = 'جاري إرسال البيانات...';
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'تأكيد وإرسال الطلب';
+                    successMessage.style.display = 'block';
+                    form.reset();
+                    setTimeout(() => { successMessage.style.display = 'none'; }, 5000);
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('عذراً، حدث خطأ أثناء إرسال البيانات. حاول مجدداً.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = 'تأكيد وإرسال الطلب';
+                });
+        });
+    </script>
+</body>
+</html>
